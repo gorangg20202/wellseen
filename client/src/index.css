@@ -1,0 +1,298 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@100;200;300;400;500;600;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Scroll Site Styles */
+body, html {
+  margin: 0;
+  padding: 0;
+  font-family: 'Inter', sans-serif;
+  scroll-behavior: smooth;
+  overflow-x: hidden;
+}
+
+.scroll-site section {
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  padding: 2rem;
+  transition: all 0.6s ease;
+}
+
+.scroll-site .panel-1 {
+  background: #fef9f4;
+}
+.scroll-site .panel-2 {
+  background: #f7f1eb;
+}
+.scroll-site .panel-3 {
+  background: #f0e7e0;
+}
+.scroll-site .panel-4 {
+  background: #e8dfd8;
+}
+
+.scroll-site h1, .scroll-site h2 {
+  font-size: 3rem;
+  margin-bottom: 1rem;
+}
+
+.scroll-site p {
+  font-size: 1.2rem;
+  max-width: 600px;
+}
+
+.scroll-site img.reveal, .scroll-site .reveal {
+  opacity: 0;
+  transform: translateY(50px);
+  transition: all 1s ease;
+}
+
+.scroll-site button.cta {
+  background: #ff7f50;
+  color: white;
+  font-size: 1.2rem;
+  padding: 1rem 2rem;
+  border: none;
+  border-radius: 2rem;
+  cursor: pointer;
+  transition: transform 0.3s ease;
+}
+
+.scroll-site button.cta:hover {
+  transform: scale(1.05);
+}
+
+@keyframes heartbeat {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.1); }
+}
+
+.animate-heartbeat {
+  animation: heartbeat 2s ease-in-out infinite;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+:root {
+  --background: hsl(0, 0%, 100%);
+  --foreground: hsl(222, 84%, 4.9%);
+  --muted: hsl(210, 40%, 98%);
+  --muted-foreground: hsl(215, 16%, 46.9%);
+  --popover: hsl(0, 0%, 100%);
+  --popover-foreground: hsl(222, 84%, 4.9%);
+  --card: hsl(0, 0%, 100%);
+  --card-foreground: hsl(222, 84%, 4.9%);
+  --border: hsl(214, 32%, 91%);
+  --input: hsl(214, 32%, 91%);
+  --primary: hsl(142, 71%, 45%);
+  --primary-foreground: hsl(0, 0%, 100%);
+  --secondary: hsl(142, 25%, 96%);
+  --secondary-foreground: hsl(142, 71%, 15%);
+  --accent: hsl(142, 25%, 96%);
+  --accent-foreground: hsl(142, 71%, 15%);
+  --destructive: hsl(0, 84%, 60%);
+  --destructive-foreground: hsl(210, 40%, 98%);
+  --ring: hsl(207, 90%, 54%);
+  --radius: 0.5rem;
+  
+  /* Wellseen wellness colors */
+  --wellseen-primary: hsl(142, 71%, 45%);
+  --wellseen-light: hsl(142, 40%, 85%);
+  --wellseen-soft: hsl(142, 25%, 96%);
+  --mood-warm: hsl(45, 90%, 65%);
+  --calm-lavender: hsl(230, 45%, 75%);
+  --gentle-sage: hsl(142, 35%, 55%);
+  --neutral-50: hsl(210, 40%, 98%);
+  --neutral-600: hsl(215, 16%, 46.9%);
+  --neutral-800: hsl(222, 84%, 4.9%);
+}
+
+.dark {
+  --background: hsl(222, 84%, 4.9%);
+  --foreground: hsl(210, 40%, 98%);
+  --muted: hsl(217, 32%, 17%);
+  --muted-foreground: hsl(215, 20%, 65%);
+  --popover: hsl(222, 84%, 4.9%);
+  --popover-foreground: hsl(210, 40%, 98%);
+  --card: hsl(222, 84%, 4.9%);
+  --card-foreground: hsl(210, 40%, 98%);
+  --border: hsl(217, 32%, 17%);
+  --input: hsl(217, 32%, 17%);
+  --primary: hsl(207, 90%, 54%);
+  --primary-foreground: hsl(222, 47%, 11%);
+  --secondary: hsl(217, 32%, 17%);
+  --secondary-foreground: hsl(210, 40%, 98%);
+  --accent: hsl(217, 32%, 17%);
+  --accent-foreground: hsl(210, 40%, 98%);
+  --destructive: hsl(0, 62%, 30%);
+  --destructive-foreground: hsl(210, 40%, 98%);
+  --ring: hsl(207, 90%, 54%);
+  
+  /* Health app specific colors for dark mode */
+  --health-blue: hsl(207, 90%, 60%);
+  --wellness-green: hsl(162, 100%, 45%);
+  --mood-orange: hsl(30, 100%, 55%);
+  --alert-red: hsl(0, 79%, 75%);
+  --calm-purple: hsl(249, 82%, 70%);
+  --neutral-50: hsl(217, 32%, 17%);
+  --neutral-600: hsl(215, 20%, 65%);
+  --neutral-800: hsl(210, 40%, 98%);
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground font-sans antialiased;
+  }
+  
+  .health-blue {
+    color: var(--health-blue);
+  }
+  
+  .bg-health-blue {
+    background-color: var(--health-blue);
+  }
+  
+  .wellness-green {
+    color: var(--wellness-green);
+  }
+  
+  .bg-wellness-green {
+    background-color: var(--wellness-green);
+  }
+  
+  .mood-orange {
+    color: var(--mood-orange);
+  }
+  
+  .bg-mood-orange {
+    background-color: var(--mood-orange);
+  }
+  
+  .alert-red {
+    color: var(--alert-red);
+  }
+  
+  .bg-alert-red {
+    background-color: var(--alert-red);
+  }
+  
+  .calm-purple {
+    color: var(--calm-purple);
+  }
+  
+  .bg-calm-purple {
+    background-color: var(--calm-purple);
+  }
+  
+  /* Wellseen theme utilities */
+  .wellseen-primary {
+    color: var(--wellseen-primary);
+  }
+  
+  .wellseen-bg {
+    background-color: var(--wellseen-primary);
+  }
+  
+  .wellseen-light {
+    color: var(--wellseen-light);
+  }
+  
+  .wellseen-soft {
+    background-color: var(--wellseen-soft);
+  }
+  
+  .mood-warm {
+    color: var(--mood-warm);
+  }
+  
+  .calm-lavender {
+    color: var(--calm-lavender);
+  }
+  
+  .gentle-sage {
+    color: var(--gentle-sage);
+  }
+
+  .text-neutral-50 {
+    color: var(--neutral-50);
+  }
+  
+  .bg-neutral-50 {
+    background-color: var(--neutral-50);
+  }
+  
+  .text-neutral-600 {
+    color: var(--neutral-600);
+  }
+  
+  .text-neutral-800 {
+    color: var(--neutral-800);
+  }
+}
+
+/* Mobile navigation styles */
+@media (max-width: 768px) {
+  .mobile-nav-active {
+    @apply text-blue-600;
+  }
+}
+
+/* Progress ring animation */
+@keyframes progress-ring {
+  0% {
+    stroke-dasharray: 0 100;
+  }
+}
+
+.progress-ring {
+  animation: progress-ring 1s ease-out;
+}
+
+/* Smooth transitions for health metrics */
+.health-metric-card {
+  @apply transition-all duration-300 hover:shadow-lg hover:scale-105;
+}
+
+/* Gradient backgrounds for Wellseen */
+.wellness-gradient {
+  background: linear-gradient(135deg, var(--wellseen-primary) 0%, var(--gentle-sage) 100%);
+}
+
+.calm-gradient {
+  background: linear-gradient(135deg, var(--wellseen-soft) 0%, var(--wellseen-light) 100%);
+}
+
+.mood-gradient {
+  background: linear-gradient(135deg, var(--calm-lavender), var(--mood-warm));
+}
+
+/* Custom scrollbar for sidebar */
+.sidebar-scroll::-webkit-scrollbar {
+  width: 4px;
+}
+
+.sidebar-scroll::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.sidebar-scroll::-webkit-scrollbar-thumb {
+  background: var(--border);
+  border-radius: 2px;
+}
+
+.sidebar-scroll::-webkit-scrollbar-thumb:hover {
+  background: var(--muted-foreground);
+}
